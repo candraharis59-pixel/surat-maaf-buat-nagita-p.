@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surat Maaf</title>
+  <style>
+    :root{
+      --accent:#ff6b81;
+      --text:#ffffff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    html,body{
+      height:100%;
+      background:url('https://images.unsplash.com/photo-1529253355930-5ab54092f126?auto=format&fit=crop&w=1200&q=60') center/cover no-repeat fixed;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+    }
+    .container{
+      width:92%;max-width:760px;
+      background:rgba(0,0,0,0.55);
+      backdrop-filter:blur(10px);
+      border-radius:28px;
+      padding:40px 32px;
+      box-shadow:0 0 30px rgba(0,0,0,0.55);
+      animation:fadeIn .8s ease;
+    }
+    .card{
+      padding:34px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.05);
+      box-shadow:0 0 18px rgba(0,0,0,0.5);
+      animation:floatIn .7s ease;
+    }
+    h1{
+      font-size:42px;font-weight:700;margin-bottom:16px;text-shadow:0 0 8px rgba(0,0,0,0.7);
+    }
+    p{font-size:17px;line-height:1.7;margin-bottom:20px;white-space:pre-wrap;text-shadow:0 0 5px rgba(0,0,0,0.6)}
+
+    .controls{margin-top:20px;text-align:center}
+    .btn{
+      padding:12px 26px;
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:15px;
+      background:linear-gradient(135deg,#ff6b81,#ff8fa3);
+      color:white;
+      box-shadow:0 0 10px rgba(255,107,129,0.6);
+      transition:.25s;
+    }
+    .btn:hover{transform:scale(1.06);box-shadow:0 0 16px rgba(255,107,129,0.9)}
+
+    .dots{display:flex;gap:10px;margin-top:20px;justify-content:center}
+    .dot{
+      width:12px;height:12px;border-radius:50%;
+      background:rgba(255,255,255,0.4);
+      transition:.3s;
+      box-shadow:0 0 6px rgba(0,0,0,0.5);
+    }
+    .dot.active{
+      background:var(--accent);
+      box-shadow:0 0 12px rgba(255,107,129,0.9);
+    }
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes floatIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="tabs">
+      <section class="tab" data-index="0">
+        <h1>Hi♡</h1>
+        <div class="controls">
+          <button class="btn next" data-next>next</button>
+        </div>
+      </section>
+
+      <section class="tab" data-index="1" style="display:none">
+        <p>Aku minta maaf ya nagita, i feel bad bcs udah buat kamu kecewa</p>
+        <div class="controls">
+          <button class="btn next" data-next>next</button>
+        </div>
+      </section>
+
+      <section class="tab" data-index="2" style="display:none">
+        <p>
+I’m really sorry for breaking my promise to you. I know I hurt you, and I hate that I made you feel disappointed because of something I should’ve taken care of. You’ve always trusted my words, and I should’ve protected that trust. I never wanted to make you feel forgotten or unimportant. You matter to me in a way I can’t even fully describe, and knowing I let you down is something that really stays in my chest.
+
+Thank you for still staying by my side, even when I make mistakes. Seeing you upset breaks my heart, because the last thing I ever want is to be the reason you’re hurting. I love you, and I want to be better for you—not just in words, but in actions. So please… forgive me. I’ll do everything I can to make sure I never hurt you like this again.
+        </p>
+        <div class="controls">
+          <button class="btn next" data-next>next</button>
+        </div>
+      </section>
+
+      <section class="tab" data-index="3" style="display:none">
+        <h1>i love you sayang ♡</h1>
+        <p>For Nagita Pramesti</p>
+        <div class="controls">
+          <!-- No next as this is the last tab; could add a replay button -->
+          <button class="btn" id="restart">ulang</button>
+        </div>
+      </section>
+
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:16px">
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const dotsContainer = document.getElementById('dots');
+      let current = 0;
+
+      function renderDots(){
+        dotsContainer.innerHTML = '';
+        tabs.forEach((t,i)=>{
+          const d = document.createElement('div');
+          d.className = 'dot' + (i===current? ' active':'');
+          dotsContainer.appendChild(d);
+        });
+      }
+
+      function show(index){
+        if(index<0) index=0;
+        if(index>=tabs.length) index = tabs.length-1;
+        tabs.forEach((t,i)=> t.style.display = i===index ? 'block' : 'none');
+        current = index;
+        renderDots();
+      }
+
+      document.querySelectorAll('[data-next]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          show(current+1);
+        });
+      });
+
+      document.getElementById('restart').addEventListener('click', ()=> show(0));
+
+      // initial
+      show(0);
+    })();
+  </script>
+</body>
+</html>
